@@ -1,0 +1,15 @@
+.m #panel{left:16px;top:330px;width:508px;height:560px}
+.m #phead .mh{font-size:34px}
+.m #ptwrap{top:64px}
+.m #row{top:100px;gap:0;height:280px}
+.m .slot.side{display:none}
+.m .slot .nm{height:42px;font-size:16px}
+.m #dots{top:392px}
+.m #pnav{top:428px}
+.m #pdesc{left:122px;top:420px;width:386px;font-size:15px;max-height:140px}
+.m #content .nextb{height:54px;min-width:190px;font-size:15px}
+.m #detail{left:10px;top:320px;width:520px;height:600px}
+.m #dpic{height:200px}
+.m #dtx{padding:14px 18px}
+.m #dd{font-size:15px}
+.m #dt{font-size:18px}
