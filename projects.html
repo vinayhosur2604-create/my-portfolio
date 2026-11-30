@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects | Vinay</title><link rel="stylesheet" href="vinay.css">
+<style>
+#panel{left:800px;top:70px;width:820px;height:780px}
+#panel>*{position:absolute}
+#phead{left:0;top:0}
+#phead .mh{font-size:54px}
+#ptwrap{left:0;top:112px;width:100%;display:flex;justify-content:center}
+#ptwrap::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,var(--r) 22%,var(--g) 50%,var(--r) 78%,transparent)}
+#ptitle{position:relative;max-width:600px;padding:12px 54px;background:#050505;font:700 clamp(14px,1.4vw,22px)/1.2 var(--fh);letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 14px rgba(45,255,74,.7);clip-path:polygon(0 100%,5% 0,95% 0,100% 100%)}
+#row{left:0;top:178px;width:100%;height:300px;display:flex;justify-content:center;align-items:center;gap:46px;perspective:900px}
+.slot{width:222px;flex:none;display:flex;flex-direction:column;align-items:center;gap:10px}
+.slot.side{opacity:.72}
+.slot .nm{height:34px;font:500 12px/1.3 var(--fh);letter-spacing:.06em;color:#ff8a96;text-align:center;overflow:hidden}
+.card{--c:var(--r);position:relative;width:222px;height:232px;padding:2px;border:0;cursor:pointer;background:var(--c);color:inherit;
+  clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+.card.active{--c:var(--g)}
+.card .in{position:absolute;inset:2px;background:#060606 center/cover no-repeat;clip-path:polygon(13px 0,calc(100% - 13px) 0,100% 13px,100% calc(100% - 13px),calc(100% - 13px) 100%,13px 100%,0 calc(100% - 13px),0 13px)}
+.card .in::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px),linear-gradient(180deg,transparent 55%,rgba(0,0,0,.85))}
+.card .noimg{position:absolute;inset:0;display:grid;place-items:center;font:700 38px var(--fh);color:color-mix(in srgb,var(--c) 40%,#111)}
+.card .id{position:absolute;left:12px;top:10px;font:600 11px var(--fh);letter-spacing:.14em;color:var(--c);z-index:2;text-shadow:0 0 6px #000}
+.card .play{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:2;width:52%;height:28px;background:var(--c);color:#000;font:700 10px/28px var(--fh);letter-spacing:.2em;text-align:center;clip-path:polygon(0 0,100% 0,88% 100%,12% 100%)}
+.card:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#dots{left:0;top:492px;width:100%;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#dots i{width:12px;height:12px;border:1px solid var(--r);border-radius:50%;cursor:pointer;transition:.2s}
+#dots i.on{border-color:var(--g);background:radial-gradient(var(--g) 35%,transparent 40%);box-shadow:0 0 10px var(--g)}
+#pnav{left:0;top:556px;display:flex;gap:16px}
+#pnav button{width:50px;height:50px;border-radius:50%;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.3);color:var(--ink);font:400 26px var(--fm);cursor:pointer;transition:.2s}
+#pnav button:hover:not(:disabled),#pnav button:focus-visible{border-color:var(--g);color:var(--g);outline:none}
+#pnav button:disabled{opacity:.3;cursor:default}
+#pdesc{left:146px;top:540px;width:674px;max-height:210px;overflow:hidden;font:400 19px/1.5 var(--fi);color:#d3dbd3}
+#pdesc small{display:block;margin-top:8px;font:400 14px var(--fm);letter-spacing:.06em;color:#7d8a7d}
+.empty{left:0;top:200px;width:100%;text-align:center}
+.empty h2{font:700 24px var(--fh);letter-spacing:.1em;margin-bottom:12px;color:var(--r)}
+.empty p{color:#8a948a;line-height:1.5;max-width:480px;margin:auto}
+#detail{left:800px;top:70px;width:820px;height:780px;display:none;flex-direction:column;background:rgba(5,8,6,.94);border:1px solid var(--g);box-shadow:0 0 30px rgba(45,255,74,.25),0 0 60px rgba(255,42,61,.15);z-index:40;overflow:hidden}
+#dpic{height:300px;flex:none;background:#050505 center/cover no-repeat;border-bottom:1px solid var(--r)}
+#dtx{padding:22px 30px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+#dt{font:700 26px/1.2 var(--fh);letter-spacing:.06em}
+#dd{font:400 18px/1.5 var(--fi);color:#cfd8cf;white-space:pre-line;overflow:auto;flex:1;min-height:0}
+#dtags{display:flex;flex-wrap:wrap;gap:8px}#dtags span{font:400 13px var(--fm);padding:3px 10px;border:1px solid rgba(45,255,74,.5);color:var(--g)}
+#dl{display:flex;gap:14px;flex-wrap:wrap}
+.m #panel{left:16px;top:330px;width:508px;height:560px}
+.m #phead .mh{font-size:34px}.m #ptwrap{top:64px}.m #row{top:100px;gap:0;height:280px}.m .slot.side{display:none}
+.m #dots{top:392px}.m #pnav{top:428px}.m #pdesc{left:122px;top:420px;width:386px;font-size:15px;max-height:140px}
+.m #detail{left:10px;top:320px;width:520px;height:600px}.m #dpic{height:200px}.m #dtx{padding:14px 18px}.m #dd{font-size:15px}.m #dt{font-size:18px}
+</style></head>
+<body data-page="projects"><div id="view"><div id="stage"><main id="content">
+  <div id="panel">
+    <h1 id="phead" class="rv"><span class="mh">PROJECT ARCHIVE</span></h1>
+    <div id="ptwrap" class="rv"><div id="ptitle"></div></div>
+    <div id="row" class="rv"></div>
+    <div id="dots" class="rv"></div>
+    <div id="pnav" class="rv"><button id="prev" type="button" aria-label="Previous project">&#8249;</button><button id="next" type="button" aria-label="Next project">&#8250;</button></div>
+    <div id="pdesc" class="rv"></div>
+  </div>
+  <a class="pbtn nextb rv" data-go id="nextPage" href="#"><span>NEXT</span></a>
+  <div id="detail" role="dialog" aria-modal="true" aria-label="Project details">
+    <div id="dpic"></div>
+    <div id="dtx"><h2 id="dt"></h2><div id="dtags"></div><p id="dd"></p><div id="dl"></div>
+      <div><button class="pbtn" id="back" type="button"><span>BACK</span></button></div></div>
+  </div>
+</main></div></div>
+<script src="config.js"></script><script src="assets.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="vinay.js"></script>
+<script>
+const S = SITE, C = S.SUPABASE, $ = id => document.getElementById(id);
+$("nextPage").href = S.PAGES.contact;
+const pick = (r, ks) => { for (const k of ks) if (r[k] != null && r[k] !== "") return r[k]; return null; };
+const safeUrl = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null; } catch { return null; } };
+const toTech = v => Array.isArray(v) ? v.map(String) : typeof v === "string" ? v.split(",").map(s => s.trim()).filter(Boolean) : [];
+const mapRow = r => ({ title: pick(r, C.fields.title) || "Untitled", description: pick(r, C.fields.description) || "", image: safeUrl(pick(r, C.fields.image) || ""),
+  tech: toTech(pick(r, C.fields.tech)), github: safeUrl(pick(r, C.fields.github) || ""), live: safeUrl(pick(r, C.fields.live) || "") });
+const pad = n => String(n + 1).padStart(2, "0");
+let items = [], idx = 0, opened = false;
+
+async function load() {
+  try {
+    if (C.url.startsWith("YOUR_")) throw new Error("Supabase is not configured in config.js");
+    const sb = supabase.createClient(C.url, C.anonKey);
+    const { data, error } = await sb.from(C.table).select("*").eq(C.publishedColumn, true).order(C.orderBy, { ascending: false });
+    if (error) throw error; items = (data || []).map(mapRow);
+  } catch (e) { console.error("Archive load failed:", e); empty(true); return; }
+  items.length ? render(0) : empty(false);
+}
+function empty(err) {
+  $("ptwrap").style.display = "none"; ["dots", "pdesc", "pnav"].forEach(i => $(i).style.display = "none");
+  $("row").innerHTML = `<div class="empty"><h2>ARCHIVE EMPTY</h2><p>${err ? "The archive could not be loaded right now. Please try again later." : "No published projects yet. New work will appear here once it is published."}</p></div>`;
+  $("row").style.display = "block";
+}
+function cardEl(p, i, active) {
+  const b = document.createElement("button"); b.type = "button"; b.className = "card" + (active ? " active" : "");
+  b.setAttribute("aria-label", (active ? "Open " : "Show ") + p.title);
+  const inn = document.createElement("div"); inn.className = "in";
+  if (p.image) inn.style.backgroundImage = `url("${p.image}")`; else { const n = document.createElement("div"); n.className = "noimg"; n.textContent = pad(i); inn.appendChild(n); }
+  const id = document.createElement("span"); id.className = "id"; id.textContent = "M-" + pad(i);
+  const pl = document.createElement("span"); pl.className = "play"; pl.textContent = active ? "OPEN" : "VIEW";
+  b.append(inn, id, pl); b.onclick = () => active ? openDetail() : go(i); if (active) tilt(b); return b;
+}
+function slot(cls, i) {
+  const s = document.createElement("div"); s.className = "slot " + cls; const p = items[i];
+  const nm = document.createElement("div"); nm.className = "nm"; nm.textContent = cls === "side" && p ? p.title : ""; s.append(nm);
+  if (p) s.append(cardEl(p, i, cls === "mid")); else if (cls === "side") s.append(Object.assign(document.createElement("div"), { style: "width:222px;height:232px" }));
+  if (cls === "side" && !p) s.style.visibility = "hidden"; return s;
+}
+function render(dir) {
+  const row = $("row"); row.innerHTML = ""; row.append(slot("side", idx - 1), slot("mid", idx), slot("side", idx + 1));
+  $("ptitle").textContent = items[idx].title.toUpperCase();
+  const d = $("pdesc"); d.textContent = items[idx].description;
+  if (items[idx].tech.length) { const s = document.createElement("small"); s.textContent = items[idx].tech.join("  /  "); d.appendChild(s); }
+  $("dots").innerHTML = ""; items.forEach((_, i) => { const e = document.createElement("i"); e.className = i === idx ? "on" : ""; e.onclick = () => go(i); $("dots").appendChild(e); });
+  $("prev").disabled = idx === 0; $("next").disabled = idx === items.length - 1;
+  gsap.set(".card.active", { scale: 1.05 });                    // current project zoomed ~5%
+  if (dir) gsap.from("#row .slot", { opacity: 0, x: dir * 70, duration: .55, stagger: .06, ease: "power3.out" });
+}
+function go(i) { if (i < 0 || i >= items.length || i === idx || opened) return; const d = i > idx ? 1 : -1; idx = i; render(d); }
+function tilt(el) {
+  el.addEventListener("mousemove", e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    gsap.to(el, { rotationY: x * 14, rotationX: -y * 14, scale: 1.05, transformPerspective: 900, duration: .3 }); });
+  el.addEventListener("mouseleave", () => gsap.to(el, { rotationY: 0, rotationX: 0, scale: 1.05, duration: .4 }));
+}
+function openDetail() {
+  const p = items[idx]; opened = true;
+  $("dt").textContent = p.title; $("dd").textContent = p.description || ""; $("dpic").style.backgroundImage = p.image ? `url("${p.image}")` : "none";
+  $("dtags").innerHTML = ""; p.tech.forEach(t => { const s = document.createElement("span"); s.textContent = t; $("dtags").appendChild(s); });
+  $("dl").innerHTML = "";
+  [["GITHUB", p.github], ["LIVE DEMO", p.live]].forEach(([l, u]) => { if (!u) return; const a = document.createElement("a"); a.className = "pbtn"; a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; a.innerHTML = "<span></span>"; a.firstChild.textContent = l; $("dl").appendChild(a); });
+  $("detail").style.display = "flex";
+  gsap.timeline().to("#panel", { scale: 1.08, opacity: .2, duration: .5, ease: "power2.in" })
+    .fromTo("#detail", { opacity: 0, scale: .88 }, { opacity: 1, scale: 1, duration: .55, ease: "power3.out" }, .15)
+    .from("#dtx > *", { opacity: 0, y: 16, stagger: .07, duration: .4 }, .5);
+  $("back").focus();
+}
+function closeDetail() {
+  gsap.timeline({ onComplete: () => { $("detail").style.display = "none"; opened = false; } })
+    .to("#detail", { opacity: 0, scale: .92, duration: .3 }).to("#panel", { scale: 1, opacity: 1, duration: .5, ease: "power2.out" }, 0);
+}
+$("back").onclick = closeDetail; $("prev").onclick = () => go(idx - 1); $("next").onclick = () => go(idx + 1);
+addEventListener("keydown", e => {
+  if (opened) { if (e.key === "Escape") closeDetail(); return; } if (!items.length) return;
+  if (e.key === "ArrowLeft") go(idx - 1); if (e.key === "ArrowRight") go(idx + 1); if (e.key === "Enter") openDetail();
+});
+Vinay.start();
+load();
+</script></body></html>

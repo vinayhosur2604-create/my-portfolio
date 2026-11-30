@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About | Vinay</title><link rel="stylesheet" href="vinay.css">
+<style>
+#panel{left:810px;top:96px;width:790px}
+.glass{padding:26px 32px;display:flex;flex-direction:column;gap:14px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+.glass p{font:400 20px/1.6 var(--fi);color:#dbe4db}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.chips span{font:400 13px var(--fm);letter-spacing:.16em;padding:8px 16px;border:1px solid rgba(255,42,61,.7);color:#ffb3ba;background:rgba(255,42,61,.07)}
+.chips span:first-child{border-color:rgba(45,255,74,.7);color:#b6ffbf;background:rgba(45,255,74,.07)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.trio div{padding:16px 18px;border-top:2px solid var(--g);background:rgba(10,14,10,.55);font:italic 500 17px/1.3 var(--fi);letter-spacing:.06em}
+.trio div:nth-child(2){border-color:#c9a94a}.trio div:nth-child(3){border-color:var(--r)}
+.m #panel{left:20px;top:330px;width:500px}.m .glass{padding:16px 18px}.m .glass p{font-size:15px;line-height:1.5}.m .trio{display:none}.m .chips{margin-top:12px}.m .chips span{font-size:10px;padding:6px 10px}
+</style></head>
+<body data-page="about"><div id="view"><div id="stage"><main id="content">
+  <div id="panel">
+    <div class="kick rv"><b>&gt;</b>SCENE 01</div>
+    <h1 class="rv"><span class="mh">ABOUT ME</span></h1>
+    <div class="bar rv"></div>
+    <div class="glass rv" id="paras"></div>
+    <div class="chips rv" id="chips"></div>
+    <div class="trio rv" id="trio"></div>
+  </div>
+  <a class="pbtn nextb rv" data-go id="next" href="#"><span>NEXT</span></a>
+</main></div></div>
+<script src="config.js"></script><script src="assets.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="vinay.js"></script>
+<script>
+const S = SITE, el = (t, x) => { const e = document.createElement(t); e.textContent = x; return e; };
+S.ABOUT.forEach(t => document.getElementById("paras").appendChild(el("p", t)));
+S.AFFILIATION.forEach(t => document.getElementById("chips").appendChild(el("span", t)));
+S.LINES.forEach(t => document.getElementById("trio").appendChild(el("div", t)));
+document.getElementById("next").href = S.PAGES.projects;
+Vinay.start();
+</script></body></html>

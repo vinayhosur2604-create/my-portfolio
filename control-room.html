@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Control Room</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Chakra+Petch:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--g:#2dff4a;--r:#ff2a3d;--ink:#e9efe9;--dim:#8a948a;--panel:rgba(10,14,11,.82);--fh:'Orbitron',system-ui,sans-serif;--fi:'Chakra Petch',system-ui,sans-serif;--fm:'Share Tech Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(60% 50% at 0% 100%,rgba(45,255,74,.14),transparent 70%),radial-gradient(60% 50% at 100% 0%,rgba(255,42,61,.14),transparent 70%),#030303;color:var(--ink);font:400 16px/1.5 var(--fi)}
+[hidden]{display:none!important}
+button,input,textarea,select{font:inherit;color:inherit}
+.cut{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.pbtn{--p:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);position:relative;display:inline-grid;place-items:center;height:40px;padding:0 28px;background:linear-gradient(90deg,var(--g),var(--r));clip-path:var(--p);border:0;cursor:pointer;font:600 12px var(--fh);letter-spacing:.16em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.pbtn::before{content:"";position:absolute;inset:2px;background:#050805;clip-path:var(--p);transition:background .2s}
+.pbtn>span{position:relative;z-index:1}
+.pbtn:hover:not(:disabled)::before,.pbtn:focus-visible::before{background:var(--g)}.pbtn:hover:not(:disabled),.pbtn:focus-visible{color:#000;outline:none}
+.pbtn:disabled{opacity:.4;cursor:not-allowed}
+.sbtn{background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.25);padding:6px 12px;font:400 12px var(--fm);letter-spacing:.12em;cursor:pointer;color:#cfd8cf;text-decoration:none;display:inline-block}
+.sbtn:hover:not(:disabled),.sbtn:focus-visible{border-color:var(--g);color:var(--g);outline:none}.sbtn:disabled{opacity:.35;cursor:not-allowed}.sbtn.danger:hover:not(:disabled){border-color:var(--r);color:var(--r)}
+h1,h2{font-family:var(--fh);letter-spacing:.12em}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.card{background:var(--panel);border:1px solid rgba(45,255,74,.35);box-shadow:0 0 30px rgba(45,255,74,.12),0 0 60px rgba(255,42,61,.08);padding:34px;width:min(420px,100%)}
+.card h1{font-size:20px;margin-bottom:6px}.card p.sub{color:var(--dim);font:400 13px var(--fm);letter-spacing:.1em;margin-bottom:22px}
+label{display:block;font:400 12px var(--fm);letter-spacing:.16em;color:#9fd8a8;margin:14px 0 6px}
+input[type=text],input[type=url],input[type=email],input[type=password],textarea,select{width:100%;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.2);padding:10px 12px;outline:none;transition:border-color .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--g);box-shadow:0 0 10px rgba(45,255,74,.2)}
+input.bad{border-color:var(--r)}textarea{min-height:110px;resize:vertical}
+.err{color:#ff8a96;font:400 13px var(--fm);margin-top:12px;min-height:18px}
+/* app */
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;border-bottom:1px solid rgba(255,255,255,.1)}
+header h1{font-size:18px}header .who{display:flex;gap:14px;align-items:center;font:400 12px var(--fm);color:var(--dim);letter-spacing:.1em}
+main{display:grid;grid-template-columns:340px 1fr;gap:22px;padding:22px 28px;align-items:start}
+.panel{background:var(--panel);border:1px solid rgba(255,255,255,.12);padding:20px}
+.panel h2{font-size:14px;margin-bottom:14px;color:var(--g)}
+#list{display:flex;flex-direction:column;gap:8px;margin-top:14px;max-height:calc(100vh - 220px);overflow:auto}
+.item{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.35);cursor:pointer}
+.item.sel{border-color:var(--g);box-shadow:0 0 12px rgba(45,255,74,.25)}
+.item .th{width:54px;height:40px;background:#080808 center/cover;border:1px solid rgba(255,255,255,.12);flex:none}
+.item .tt{flex:1;min-width:0}.item .tt b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{font:400 11px var(--fm);letter-spacing:.12em;padding:1px 8px;border:1px solid}
+.badge.pub{color:var(--g)}.badge.dra{color:#ffb86b}.star{color:#ffd24a;font-size:13px;margin-left:4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hint{font:400 12px var(--fm);color:var(--dim);margin-top:5px;letter-spacing:.04em}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chips span{font:400 12px var(--fm);padding:2px 9px;border:1px solid rgba(45,255,74,.5);color:var(--g)}
+.chk{display:flex;gap:10px;align-items:center;margin-top:18px;font:400 14px var(--fi);letter-spacing:0;color:var(--ink)}.chk input{accent-color:var(--g);width:18px;height:18px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px;align-items:center}
+/* browser preview */
+.browser{border:1px solid rgba(255,255,255,.22);background:#070907;margin-top:6px;box-shadow:0 0 24px rgba(45,255,74,.12)}
+.bbar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.15);background:#0d110e}
+.bbar i{width:10px;height:10px;border-radius:50%;background:var(--r)}.bbar i:nth-child(2){background:#ffb86b}.bbar i:nth-child(3){background:var(--g)}
+.addr{flex:1;min-width:0;margin:0 8px;padding:3px 12px;background:#000;border:1px solid rgba(255,255,255,.14);font:400 13px var(--fm);color:#b9c4b9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip{font:400 11px var(--fm);letter-spacing:.12em;padding:3px 9px;border:1px solid;white-space:nowrap}
+.chip.idle{color:var(--dim)}.chip.load{color:#ffb86b}.chip.ok{color:var(--g)}.chip.part{color:#ffd24a}.chip.fail{color:var(--r)}.chip.saved{color:#7fd6ff}
+.bview{position:relative;aspect-ratio:16/10;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px),#050605;display:grid;place-items:center;overflow:hidden}
+.bview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.bview .msg{padding:20px;text-align:center;color:var(--dim);font:400 14px/1.6 var(--fm);max-width:440px}
+.bview .scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--g),transparent);box-shadow:0 0 14px var(--g);animation:sc 1.4s linear infinite;display:none}
+.loading .scan{display:block}@keyframes sc{from{top:0}to{top:100%}}
+.bfoot{padding:10px 12px;border-top:1px solid rgba(255,255,255,.15);display:flex;gap:12px;align-items:center;min-height:50px}
+#pvTitle{flex:1;min-width:0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#choices{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.opt{width:128px;border:1px solid rgba(255,255,255,.2);background:#000;cursor:pointer;padding:0;text-align:left}
+.opt img{display:block;width:100%;height:76px;object-fit:cover;object-position:top}
+.opt span{display:block;padding:4px 8px;font:400 11px var(--fm);letter-spacing:.1em;color:var(--dim)}
+.opt.on{border-color:var(--g);box-shadow:0 0 12px rgba(45,255,74,.3)}.opt.on span{color:var(--g)}
+.notes{margin-top:10px;font:400 12px/1.6 var(--fm);color:#ffb86b}
+#toast{position:fixed;right:20px;bottom:20px;max-width:380px;padding:12px 16px;background:#0a0f0b;border:1px solid var(--g);font:400 14px var(--fm);z-index:50;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none}
+#toast.show{opacity:1;transform:none}#toast.bad{border-color:var(--r);color:#ff8a96}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:16px}.row{grid-template-columns:1fr}header{padding:14px 16px}#list{max-height:300px}}
+</style></head>
+<body>
+<section id="login" hidden>
+  <form class="card cut" id="loginForm" autocomplete="on">
+    <h1>CONTROL ROOM</h1><p class="sub">AUTHORISED ACCESS ONLY</p>
+    <label for="em">EMAIL</label><input id="em" type="email" required autocomplete="username">
+    <label for="pw">PASSWORD</label><input id="pw" type="password" required autocomplete="current-password">
+    <p class="err" id="loginErr" role="alert"></p>
+    <div class="actions"><button class="pbtn" type="submit" id="loginBtn"><span>SIGN IN</span></button></div>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header><h1>CONTROL ROOM</h1><div class="who"><span id="who"></span><button class="sbtn" id="logout" type="button">SIGN OUT</button></div></header>
+  <main>
+    <aside class="panel">
+      <h2>PROJECT MANAGER</h2>
+      <button class="pbtn" id="newBtn" type="button"><span>+ ADD PROJECT</span></button>
+      <div id="list" aria-live="polite"></div>
+    </aside>
+
+    <section class="panel">
+      <h2 id="formTitle">ADD PROJECT</h2>
+      <form id="pf" novalidate>
+        <label for="f_title">PROJECT NAME *</label><input id="f_title" type="text" maxlength="120">
+
+        <label for="f_live">LIVE DEMO / PROJECT URL</label>
+        <input id="f_live" type="url" placeholder="https://your-project.com" inputmode="url">
+        <p class="hint" id="liveHint">Paste the link and the preview loads automatically.</p>
+
+        <label>WEBSITE PREVIEW</label>
+        <p class="hint">Image is optional; a screenshot is fetched automatically from the website URL.</p>
+        <div class="browser" id="browser">
+          <div class="bbar"><i></i><i></i><i></i><div class="addr" id="pvAddr">no website yet</div><span class="chip idle" id="pvChip">IDLE</span></div>
+          <div class="bview" id="pvView"><div class="scan"></div><img id="pvImg" alt="Website screenshot preview" hidden><div class="msg" id="pvMsg">Enter a website URL to fetch its screenshot. A thumbnail is optional.</div></div>
+          <div class="bfoot"><div id="pvTitle">&nbsp;</div></div>
+        </div>
+        <div id="choices"></div>
+        <div class="notes" id="pvNotes"></div>
+        <div class="actions" style="margin-top:14px">
+          <button class="sbtn" type="button" id="refresh">REFRESH PREVIEW</button>
+          <button class="sbtn" type="button" id="upload">UPLOAD CUSTOM IMAGE</button>
+          <button class="sbtn danger" type="button" id="removeImg">REMOVE THUMBNAIL</button>
+          <button class="sbtn" type="button" id="openSite">OPEN WEBSITE</button>
+          <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+        </div>
+
+        <div class="row">
+          <div><label for="f_gh">GITHUB REPOSITORY URL</label><input id="f_gh" type="url" placeholder="https://github.com/you/repo"></div>
+          <div><label for="f_cat">CATEGORY</label><input id="f_cat" type="text" list="cats" maxlength="60" placeholder="e.g. Web App"><datalist id="cats"></datalist></div>
+        </div>
+        <label for="f_desc">PROJECT DESCRIPTION</label><textarea id="f_desc" maxlength="2000"></textarea>
+        <label for="f_tech">TECHNOLOGY STACK</label><input id="f_tech" type="text" placeholder="React, Node.js, Supabase">
+        <div class="chips" id="techChips"></div><p class="hint">Separate with commas.</p>
+        <label class="chk"><input type="checkbox" id="f_feat"> Featured project</label>
+
+        <p class="err" id="formErr" role="alert"></p>
+        <div class="actions">
+          <button class="pbtn" type="button" id="saveDraft"><span>SAVE AS DRAFT</span></button>
+          <button class="pbtn" type="button" id="publish"><span>PUBLISH</span></button>
+          <button class="sbtn danger" type="button" id="delBtn" hidden>DELETE PROJECT</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const S = SITE.SUPABASE, F = S.fields, $ = id => document.getElementById(id);
+const COL = { title: F.title[0], desc: F.description[0], image: F.image[0], tech: F.tech[0], gh: F.github[0], live: F.live[0], pub: S.publishedColumn };
+let sb = null, rows = [], toastT;
+const st = { id: null, cover: null, source: null, cand: { screenshot: null, og: null, upload: null }, seq: 0, fetched: false };
+
+const toast = (m, bad) => { const t = $("toast"); t.textContent = m; t.className = "show" + (bad ? " bad" : ""); clearTimeout(toastT); toastT = setTimeout(() => t.className = "", 4200); };
+const normUrl = v => { v = (v || "").trim(); if (!v) return null; if (!/^https?:\/\//i.test(v)) v = "https://" + v;
+  try { const u = new URL(v); return /^https?:$/.test(u.protocol) && u.hostname.includes(".") ? u.href : null; } catch { return null; } };
+const toTech = v => Array.isArray(v) ? v.map(String) : typeof v === "string" ? v.split(",").map(s => s.trim()).filter(Boolean) : [];
+const techFromInput = () => [...new Set($("f_tech").value.split(",").map(s => s.trim()).filter(Boolean))];
+
+/* ---------- auth ---------- */
+function boot() {
+  if (!S.url || S.url.startsWith("YOUR_")) { $("login").hidden = false; $("loginErr").textContent = "Supabase is not configured. Fill in SUPABASE in config.js."; $("loginBtn").disabled = true; return; }
+  sb = supabase.createClient(S.url, S.anonKey);
+  sb.auth.getSession().then(({ data }) => show(data.session));
+  sb.auth.onAuthStateChange((_e, s) => show(s));
+}
+let shown = null;
+function show(session) {
+  const key = session ? session.user.id : "none"; if (key === shown) return; shown = key;
+  $("login").hidden = !!session; $("app").hidden = !session;
+  if (session) { $("who").textContent = session.user.email; resetForm(); loadList(); }
+}
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("loginErr").textContent = ""; $("loginBtn").disabled = true;
+  const { error } = await sb.auth.signInWithPassword({ email: $("em").value.trim(), password: $("pw").value });
+  $("loginBtn").disabled = false; if (error) $("loginErr").textContent = error.message;
+});
+$("logout").onclick = () => sb.auth.signOut();
+
+/* ---------- list ---------- */
+async function loadList() {
+  const { data, error } = await sb.from(S.table).select("*").order(S.orderBy, { ascending: false });
+  if (error) { toast("Could not load projects: " + error.message, true); return; }
+  rows = data || []; renderList();
+  $("cats").innerHTML = ""; [...new Set(rows.map(r => r.category).filter(Boolean))].forEach(c => { const o = document.createElement("option"); o.value = c; $("cats").appendChild(o); });
+}
+function renderList() {
+  const box = $("list"); box.innerHTML = "";
+  if (!rows.length) { const p = document.createElement("p"); p.className = "hint"; p.textContent = "No projects yet. Use Add project to create the first one."; box.appendChild(p); return; }
+  rows.forEach(r => {
+    const d = document.createElement("div"); d.className = "item" + (r.id === st.id ? " sel" : ""); d.tabIndex = 0;
+    const th = document.createElement("div"); th.className = "th"; const img = r[COL.image]; if (img) th.style.backgroundImage = `url("${img.replace(/"/g, "%22")}")`;
+    const tt = document.createElement("div"); tt.className = "tt"; const b = document.createElement("b"); b.textContent = r[COL.title] || "Untitled";
+    if (r.featured) { const s = document.createElement("span"); s.className = "star"; s.textContent = "\u2605"; b.appendChild(s); }
+    const bd = document.createElement("span"); const on = !!r[COL.pub]; bd.className = "badge " + (on ? "pub" : "dra"); bd.textContent = on ? "PUBLISHED" : "DRAFT";
+    tt.append(b, bd); d.append(th, tt); d.onclick = () => edit(r); d.onkeydown = e => { if (e.key === "Enter") edit(r); }; box.appendChild(d);
+  });
+}
+
+/* ---------- form state ---------- */
+function resetForm() {
+  Object.assign(st, { id: null, cover: null, source: null, cand: { screenshot: null, og: null, upload: null }, fetched: false }); st.seq++;
+  ["f_title", "f_live", "f_gh", "f_cat", "f_desc", "f_tech"].forEach(i => { $(i).value = ""; $(i).classList.remove("bad"); }); $("f_feat").checked = false;
+  $("formTitle").textContent = "ADD PROJECT"; $("delBtn").hidden = true; $("formErr").textContent = ""; $("liveHint").textContent = "Paste the link and the preview loads automatically.";
+  chips(); setStatus("idle"); renderPreview(); renderList();
+}
+function edit(r) {
+  resetForm(); st.id = r.id; st.cover = r[COL.image] || null; st.source = r.preview_source || (st.cover ? "saved" : null);
+  $("f_title").value = r[COL.title] || ""; $("f_live").value = r[COL.live] || ""; $("f_gh").value = r[COL.gh] || ""; $("f_cat").value = r.category || "";
+  $("f_desc").value = r[COL.desc] || ""; $("f_tech").value = toTech(r[COL.tech]).join(", "); $("f_feat").checked = !!r.featured;
+  $("formTitle").textContent = "EDIT PROJECT"; $("delBtn").hidden = false; chips();
+  setStatus(st.cover ? "saved" : "idle"); renderPreview(); renderList(); scrollTo({ top: 0, behavior: "smooth" });
+}
+function chips() { const c = $("techChips"); c.innerHTML = ""; techFromInput().forEach(t => { const s = document.createElement("span"); s.textContent = t; c.appendChild(s); }); }
+$("f_tech").addEventListener("input", chips);
+$("newBtn").onclick = resetForm;
+
+/* ---------- preview panel ---------- */
+const CHIP = { idle: "IDLE", load: "FETCHING PREVIEW", ok: "LIVE PREVIEW RETRIEVED", part: "SITE IMAGE ONLY", fail: "NO PREVIEW RETRIEVED", saved: "SAVED THUMBNAIL", custom: "CUSTOM IMAGE" };
+function setStatus(k) { const c = $("pvChip"); c.className = "chip " + (k === "custom" ? "saved" : k); c.textContent = CHIP[k]; $("browser").classList.toggle("loading", k === "load"); }
+function renderPreview(msg) {
+  const u = normUrl($("f_live").value); $("pvAddr").textContent = u ? new URL(u).host : "no website yet";
+  const img = $("pvImg"), m = $("pvMsg");
+  if (st.cover) { img.hidden = false; img.src = st.cover; m.hidden = true; }
+  else { img.hidden = true; img.removeAttribute("src"); m.hidden = false; m.textContent = msg || (u ? "No screenshot selected yet. Refresh the preview or upload an optional thumbnail." : "Enter a website URL to fetch its screenshot. A thumbnail is optional."); }
+  const ch = $("choices"); ch.innerHTML = "";
+  [["screenshot", "SCREENSHOT"], ["og", "SITE IMAGE"], ["upload", "CUSTOM"]].forEach(([k, l]) => { const url = st.cand[k]; if (!url) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "opt" + (st.cover === url ? " on" : ""); const i = document.createElement("img"); i.src = url; i.alt = ""; const s = document.createElement("span"); s.textContent = l;
+    b.append(i, s); b.onclick = () => { st.cover = url; st.source = k; setStatus(k === "screenshot" ? "ok" : k === "og" ? "part" : "custom"); renderPreview(); }; ch.appendChild(b); });
+}
+$("pvImg").addEventListener("error", () => {
+  if (!st.cover) return; const bad = st.cover; Object.keys(st.cand).forEach(k => { if (st.cand[k] === bad) st.cand[k] = null; });
+  st.cover = null; st.source = null; setStatus("fail"); renderPreview("The image could not be loaded (the website may block hotlinking). Upload a custom thumbnail instead.");
+});
+
+async function fetchPreview(force) {
+  const url = normUrl($("f_live").value); $("f_live").classList.toggle("bad", !!$("f_live").value.trim() && !url);
+  $("pvNotes").textContent = "";
+  if (!url) { $("liveHint").textContent = $("f_live").value.trim() ? "That does not look like a valid website URL." : "Paste the link and the preview loads automatically."; setStatus(st.cover ? "saved" : "idle"); renderPreview(); return; }
+  $("liveHint").textContent = "Valid URL."; const my = ++st.seq; setStatus("load"); $("pvMsg").hidden = false; $("pvMsg").textContent = "Contacting the website…"; $("pvImg").hidden = true;
+  $("pvMsg").textContent = "Contacting the website…"; $("pvMsg").hidden = false; $("pvImg").hidden = true;
+  let d = null, err = null;
+  try {
+    const { data, error } = await sb.functions.invoke(S.previewFunction, { body: { url } });
+    if (error) { err = error.message; try { const j = await error.context.json(); if (j.error) err = j.error; } catch {} } else if (data && data.error) err = data.error; else d = data;
+  } catch (e) { err = e.message; }
+  if (my !== st.seq) return;                       // a newer request replaced this one
+  if (err || !d) { st.cand.screenshot = st.cand.og = null; if (st.source !== "upload" && st.source !== "saved") { st.cover = null; st.source = null; }
+    setStatus(st.cover ? "saved" : "fail"); renderPreview(); $("pvNotes").textContent = "Preview failed: " + (err || "no data returned") + ". Check the site-preview function and SCREENSHOT_API_URL; you can still save without a thumbnail."; return; }
+  st.cand.screenshot = d.screenshotUrl || null; st.cand.og = d.ogImage || null; st.fetched = true;
+  if (d.title) { $("pvTitle").textContent = d.title; if (!$("f_title").value.trim()) $("f_title").value = d.title; }
+  if (d.description && !$("f_desc").value.trim()) $("f_desc").value = d.description;
+  const keep = !force && (st.source === "upload");
+  if (!keep) { if (st.cand.screenshot) { st.cover = st.cand.screenshot; st.source = "screenshot"; } else if (st.cand.og) { st.cover = st.cand.og; st.source = "og"; } else { st.cover = null; st.source = null; } }
+  setStatus(st.cand.screenshot && st.source === "screenshot" ? "ok" : st.cand.og && st.source === "og" ? "part" : st.cover ? (st.source === "upload" ? "custom" : "saved") : "fail");
+  renderPreview(); if (!st.cover) $("pvMsg").textContent = "No screenshot is available. You can still save without a thumbnail or upload one.";
+  $("pvNotes").textContent = (d.notes || []).join(" \u2022 ");
+}
+let deb; $("f_live").addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(() => fetchPreview(false), 700); });
+$("f_live").addEventListener("paste", () => setTimeout(() => { clearTimeout(deb); fetchPreview(false); }, 50));
+$("refresh").onclick = () => fetchPreview(true);
+$("openSite").onclick = () => { const u = normUrl($("f_live").value); if (!u) return toast("Enter a valid live URL first.", true); window.open(u, "_blank", "noopener,noreferrer"); };
+$("removeImg").onclick = () => { st.cover = null; st.source = null; st.cand.upload = null; setStatus("idle"); renderPreview(); };
+$("upload").onclick = () => $("file").click();
+$("file").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (!/^image\/(png|jpeg|webp|gif)$/.test(f.type)) return toast("Use a PNG, JPG, WebP or GIF image.", true);
+  if (f.size > 5 * 1024 * 1024) return toast("Image must be under 5 MB.", true);
+  const ext = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif" }[f.type];
+  const path = `covers/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  toast("Uploading…"); const { error } = await sb.storage.from(S.bucket).upload(path, f, { contentType: f.type });
+  if (error) return toast("Upload failed: " + error.message, true);
+  const url = sb.storage.from(S.bucket).getPublicUrl(path).data.publicUrl;
+  st.cand.upload = url; st.cover = url; st.source = "upload"; setStatus("custom"); renderPreview(); toast("Custom image added.");
+};
+
+/* ---------- save / delete ---------- */
+async function save(publish) {
+  const title = $("f_title").value.trim(), live = $("f_live").value.trim() ? normUrl($("f_live").value) : null, gh = $("f_gh").value.trim() ? normUrl($("f_gh").value) : null;
+  const e = $("formErr"); e.textContent = "";
+  if (!title) { e.textContent = "Project name is required."; $("f_title").classList.add("bad"); return; } $("f_title").classList.remove("bad");
+  if ($("f_live").value.trim() && !live) { e.textContent = "The live URL is not valid."; return; }
+  if ($("f_gh").value.trim() && (!gh || !/github\.com/i.test(gh))) { e.textContent = "The GitHub URL must be a github.com link."; return; }
+  const row = { [COL.title]: title, [COL.desc]: $("f_desc").value.trim() || null, [COL.live]: live, [COL.gh]: gh, [COL.tech]: techFromInput(),
+    [COL.image]: st.cover || null, preview_source: st.source === "saved" ? undefined : st.source, category: $("f_cat").value.trim() || null, featured: $("f_feat").checked, [COL.pub]: publish };
+  Object.keys(row).forEach(k => row[k] === undefined && delete row[k]);
+  ["saveDraft", "publish"].forEach(i => $(i).disabled = true);
+  const q = st.id ? sb.from(S.table).update(row).eq("id", st.id).select().single() : sb.from(S.table).insert(row).select().single();
+  const { data, error } = await q; ["saveDraft", "publish"].forEach(i => $(i).disabled = false);
+  if (error) { e.textContent = "Save failed: " + error.message; return; }
+  toast(publish ? "Published. It is now live on your portfolio." : "Saved as draft."); await loadList(); edit(rows.find(r => r.id === data.id) || data);
+}
+$("saveDraft").onclick = () => save(false); $("publish").onclick = () => save(true);
+$("delBtn").onclick = async () => {
+  if (!st.id || !confirm("Delete this project permanently?")) return;
+  const { error } = await sb.from(S.table).delete().eq("id", st.id); if (error) return toast("Delete failed: " + error.message, true);
+  toast("Project deleted."); await loadList(); resetForm();
+};
+$("pf").addEventListener("submit", e => e.preventDefault());
+boot();
+</script></body></html>
