@@ -12,7 +12,8 @@
 #row{left:0;top:178px;width:100%;height:300px;display:flex;justify-content:center;align-items:center;gap:46px;perspective:900px}
 .slot{width:222px;flex:none;display:flex;flex-direction:column;align-items:center;gap:10px}
 .slot.side{opacity:.72}
-.slot .nm{height:34px;font:500 12px/1.3 var(--fh);letter-spacing:.06em;color:#ff8a96;text-align:center;overflow:hidden}
+.slot .nm{height:34px;font:500 12px/1.3 var(--fh);letter-spacing:.06em;color:#ff8a96;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.slot.mid .nm{color:var(--ink);font-weight:600}
 .card{--c:var(--r);position:relative;width:222px;height:232px;padding:2px;border:0;cursor:pointer;background:var(--c);color:inherit;
   clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
 .card.active{--c:var(--g)}
@@ -102,13 +103,15 @@ function cardEl(p, i, active) {
 }
 function slot(cls, i) {
   const s = document.createElement("div"); s.className = "slot " + cls; const p = items[i];
-  const nm = document.createElement("div"); nm.className = "nm"; nm.textContent = cls === "side" && p ? p.title : ""; s.append(nm);
-  if (p) s.append(cardEl(p, i, cls === "mid")); else if (cls === "side") s.append(Object.assign(document.createElement("div"), { style: "width:222px;height:232px" }));
+  if (p) {
+    s.append(cardEl(p, i, cls === "mid"));
+    const nm = document.createElement("div"); nm.className = "nm"; nm.textContent = p.title; nm.title = p.title; s.append(nm);
+  } else if (cls === "side") s.append(Object.assign(document.createElement("div"), { style: "width:222px;height:232px" }));
   if (cls === "side" && !p) s.style.visibility = "hidden"; return s;
 }
 function render(dir) {
   const row = $("row"); row.innerHTML = ""; row.append(slot("side", idx - 1), slot("mid", idx), slot("side", idx + 1));
-  $("ptitle").textContent = items[idx].title.toUpperCase();
+  $("ptwrap").style.display = "none";
   const d = $("pdesc"); d.textContent = items[idx].description;
   if (items[idx].tech.length) { const s = document.createElement("small"); s.textContent = items[idx].tech.join("  /  "); d.appendChild(s); }
   $("dots").innerHTML = ""; items.forEach((_, i) => { const e = document.createElement("i"); e.className = i === idx ? "on" : ""; e.onclick = () => go(i); $("dots").appendChild(e); });
