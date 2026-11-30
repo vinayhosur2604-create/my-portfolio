@@ -12,7 +12,7 @@ window.SITE = {
     "This portfolio is where that work lives. Browse the projects to see what I\u2019ve built so far, or get in touch if you want to build something extraordinary together."
   ],
   // Fill these in. An icon or link only appears when its value is set.
-  SOCIALS: { github: "https://github.com/vinayhosur2604-create", email: "vinayhosur2604@gmail.com", linkedin: "" },   // e.g. "https://github.com/you", "you@mail.com", "https://linkedin.com/in/you"
+  SOCIALS: { github: "https://github.com/vinayhosur2604-create", email: "vinayhosur2604@gmail.com", linkedin: "https://www.linkedin.com/in/vinay-hosur-3814ab3b1?utm_source=share_via&utm_content=profile&utm_medium=member_android", instagram: "https://www.instagram.com/_sapphire_04_07_2007/", whatsapp: "https://wa.me/919380689847" },   // e.g. "https://github.com/you", "you@mail.com", "https://linkedin.com/in/you"
   PAGES: { home: "index-hero-scene.html", about: "about.html", projects: "projects.html", contact: "contact.html" },
   SUPABASE: {
     url: "https://covjdvuoztxwntahfngf.supabase.co", anonKey: "sb_publishable_3N1_dyP41FpLEf0yvR9YDg_ZO6vRRKx", table: "projects",

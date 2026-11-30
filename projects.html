@@ -61,10 +61,10 @@
       <div><button class="pbtn" id="back" type="button"><span>BACK</span></button></div></div>
   </div>
 </main></div></div>
-<script src="config.js"></script><script src="assets.js"></script>
+<script src="config.js?v=whatsapp"></script><script src="assets.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="vinay.js"></script>
+<script src="vinay.js?v=instagram"></script>
 <script>
 const S = SITE, C = S.SUPABASE, $ = id => document.getElementById(id);
 $("nextPage").href = S.PAGES.contact;
@@ -89,6 +89,7 @@ function empty(err) {
   $("ptwrap").style.display = "none"; ["dots", "pdesc", "pnav"].forEach(i => $(i).style.display = "none");
   $("row").innerHTML = `<div class="empty"><h2>ARCHIVE EMPTY</h2><p>${err ? "The archive could not be loaded right now. Please try again later." : "No published projects yet. New work will appear here once it is published."}</p></div>`;
   $("row").style.display = "block";
+  placeMobileNext();
 }
 function cardEl(p, i, active) {
   const b = document.createElement("button"); b.type = "button"; b.className = "card" + (active ? " active" : "");
@@ -116,6 +117,7 @@ function render(dir) {
   $("prev").disabled = idx === 0; $("next").disabled = idx === items.length - 1;
   gsap.set(".card.active", { scale: 1.05 });                    // current project zoomed ~5%
   if (dir) gsap.from("#row .slot", { opacity: 0, x: dir * 70, duration: .55, stagger: .06, ease: "power3.out" });
+  placeMobileNext();
 }
 function go(i) { if (i < 0 || i >= items.length || i === idx || opened) return; const d = i > idx ? 1 : -1; idx = i; render(d); }
 function tilt(el) {
@@ -145,5 +147,12 @@ addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") go(idx - 1); if (e.key === "ArrowRight") go(idx + 1); if (e.key === "Enter") openDetail();
 });
 Vinay.start();
+function placeMobileNext() {
+  const next = $("nextPage"), panel = $("panel");
+  next.style.top = Vinay.mobile()
+    ? `${panel.offsetTop + Math.max($("pdesc").offsetTop + $("pdesc").offsetHeight, $("pnav").offsetTop + $("pnav").offsetHeight) + 18}px`
+    : "";
+}
+addEventListener("resize", () => requestAnimationFrame(placeMobileNext));
 load();
 </script></body></html>

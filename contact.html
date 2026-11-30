@@ -1,20 +1,19 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Contact | Vinay</title><link rel="stylesheet" href="vinay.css">
+<title>Contact | Vinay</title><link rel="stylesheet" href="vinay.css"><link rel="stylesheet" href="contact.mobile.css">
 <style>
 #panel{left:810px;top:110px;width:790px}
 .lead{font:italic 500 24px/1.4 var(--fi);letter-spacing:.2em;max-width:700px;margin-bottom:34px;color:#e4ece4}
 #links{display:flex;flex-direction:column;gap:22px}
-.pbtn.big{display:flex;align-items:center;justify-content:flex-start;gap:24px;width:660px;height:96px;padding:0 52px}
+.pbtn.big{display:flex;align-items:center;justify-content:flex-start;gap:20px;width:620px;height:84px;padding:0 44px}
 .pbtn.big:nth-child(2){margin-left:30px}.pbtn.big:nth-child(3){margin-left:60px}
-.pbtn.big svg{width:44px;height:44px;fill:currentColor;flex:none}
+.pbtn.big svg{width:38px;height:38px;fill:currentColor;flex:none}
 .pbtn.big .t{display:flex;flex-direction:column;gap:6px;min-width:0}
-.pbtn.big .t b{font:700 17px var(--fh);letter-spacing:.2em}
-.pbtn.big .t i{font:400 16px var(--fm);letter-spacing:.08em;font-style:normal;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:400px}
-.pbtn.big .ar{margin-left:auto;font:400 26px var(--fm)}
+.pbtn.big .t b{font:700 16px var(--fh);letter-spacing:.2em}
+.pbtn.big .t i{font:400 14px var(--fm);letter-spacing:.08em;font-style:normal;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:400px}
+.pbtn.big .ar{margin-left:auto;font:400 23px var(--fm)}
+#stage:not(.m) #home{height:42px;min-width:155px;padding:0 32px;font-size:12px}
 .note{font:400 14px var(--fm);letter-spacing:.1em;color:#8a948a;max-width:560px;line-height:1.6}
-.m #panel{left:20px;top:330px;width:500px}.m .lead{font-size:15px;margin-bottom:20px}.m #links{gap:14px}
-.m .pbtn.big{width:100%;height:74px;padding:0 34px;gap:14px;margin-left:0!important}.m .pbtn.big svg{width:30px;height:30px}.m .pbtn.big .t b{font-size:13px}.m .pbtn.big .t i{font-size:12px;max-width:230px}
 </style></head>
 <body data-page="contact"><div id="view"><div id="stage"><main id="content">
   <div id="panel">
@@ -26,13 +25,13 @@
   </div>
   <a class="pbtn nextb rv" data-go id="home" href="#"><span>HOME</span></a>
 </main></div></div>
-<script src="config.js"></script><script src="assets.js"></script>
+<script src="config.js?v=whatsapp"></script><script src="assets.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="vinay.js"></script>
+<script src="vinay.js?v=whatsapp"></script>
 <script>
 const S = SITE; document.getElementById("lead").textContent = S.CTA.join(" ");
 document.getElementById("home").href = S.PAGES.home;
-const defs = [["github", "GITHUB", v => v.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")], ["email", "EMAIL", v => v], ["linkedin", "LINKEDIN", v => v.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")]];
+const defs = [["github", "GITHUB", v => v.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")], ["email", "EMAIL", v => v], ["linkedin", "LINKEDIN", v => v.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")], ["instagram", "INSTAGRAM", v => v.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")], ["whatsapp", "WHATSAPP", v => "+" + v.replace(/^https?:\/\/wa\.me\//, "").replace(/\/$/, "")]];
 let n = 0;
 defs.forEach(([k, label, fmt]) => {
   const v = S.SOCIALS[k], href = k === "email" && v ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(v.replace(/^mailto:/i, ""))}` : Vinay.hrefOf(k, v); if (!href) return; n++;
@@ -41,6 +40,14 @@ defs.forEach(([k, label, fmt]) => {
   a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${Vinay.ICON[k]}</svg><span class="t"><b>${label}</b><i></i></span><span class="ar" aria-hidden="true">&#8599;</span>`;
   a.querySelector("i").textContent = fmt(v); document.getElementById("links").appendChild(a);
 });
-if (!n) { const p = document.createElement("p"); p.className = "note rv"; p.textContent = "Contact links are not set up yet. Add your GitHub, email and LinkedIn in config.js."; document.getElementById("links").appendChild(p); }
+if (!n) { const p = document.createElement("p"); p.className = "note rv"; p.textContent = "Contact links are not set up yet. Add your GitHub, email, LinkedIn, Instagram and WhatsApp in config.js."; document.getElementById("links").appendChild(p); }
 Vinay.start();
+const panel = document.getElementById("panel"), links = document.getElementById("links"), home = document.getElementById("home");
+function placeMobileHome() {
+  home.style.top = Vinay.mobile()
+    ? `${panel.offsetTop + links.offsetTop + links.offsetHeight + 18}px`
+    : "";
+}
+placeMobileHome();
+addEventListener("resize", () => requestAnimationFrame(placeMobileHome));
 </script></body></html>

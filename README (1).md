@@ -31,7 +31,7 @@ This creates the `projects` table, makes only published projects public, lets on
 
 ### 4. Edit `config.js`
 - `SUPABASE.url` and `SUPABASE.anonKey`: the two values from step 1.
-- `SOCIALS`: your GitHub URL, email and LinkedIn URL. Icons and Contact buttons appear only for the ones you fill in.
+- `SOCIALS`: your GitHub, email, LinkedIn and Instagram profile URLs, plus your WhatsApp chat link (`https://wa.me/<countrycode><number>`). Icons and Contact buttons appear only for the ones you fill in.
 - `ABOUT`: rewrite the three paragraphs in your own words.
 
 The anon key is safe in the browser. Security comes from the rules in step 3. Never put the `service_role` key in any file here.
