@@ -62,12 +62,6 @@ html,body{height:100%;overflow:hidden;background:#000;color:var(--ink)}
 #cta div{clip-path:inset(0 100% 0 0)}
 #cta .x{font-weight:600;background:linear-gradient(90deg,#6fd13f,#2dff4a 50%,#a6ff9a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 6px rgba(45,255,74,.5))}
 #ctaBar{left:1290px;top:614px;width:112px;height:3px;background:var(--g);box-shadow:0 0 8px var(--g);transform-origin:0 0;transform:scaleX(0)}
-/* socials */
-#soc{left:1540px;top:192px;width:78px;height:196px;border:1px solid rgba(255,255,255,.25);background:rgba(10,10,10,.5);backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;justify-content:space-around;padding:10px 0;opacity:0;
-  clip-path:polygon(0 18px,18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%)}
-#soc a{display:grid;place-items:center;width:48px;height:48px;color:#eef3ee;transition:.2s}
-#soc a:hover,#soc a:focus-visible{color:var(--g);filter:drop-shadow(0 0 8px var(--g));outline:none;transform:scale(1.12)}
-#soc svg{width:36px;height:36px;fill:currentColor}
 /* emblem */
 #emb{left:70px;top:572px;width:194px;height:194px;opacity:0}
 #emb svg{width:100%;height:100%;overflow:visible}
@@ -113,7 +107,6 @@ html,body{height:100%;overflow:hidden;background:#000;color:var(--ink)}
 .m #nsweep{left:24px;top:70px;width:340px;height:90px}
 .m #roles{left:26px;top:168px;font-size:12px;letter-spacing:.12em;white-space:normal;width:360px;line-height:18px}
 .m #lines{left:26px;top:222px;font-size:14px;height:58px;line-height:19px;padding-left:14px;border-left-width:4px;z-index:6}
-.m #soc{left:auto;right:14px;top:300px;z-index:8}
 .m #init{left:auto;right:14px;top:896px;width:230px;z-index:8}.m #go{left:auto;right:14px;top:896px;width:230px;z-index:8}
 .m #initB{left:-60px;width:180px}
 @media(prefers-reduced-motion:reduce){#ringA,#ringB{animation:none}}
@@ -165,8 +158,6 @@ html,body{height:100%;overflow:hidden;background:#000;color:var(--ink)}
   <div id="lines"></div>
   <div id="cse"></div><div id="cseBar"></div>
   <div id="cta"></div><div id="ctaBar"></div>
-  <nav id="soc" aria-label="Social links"></nav>
-
   <div id="emb">
     <svg viewBox="0 0 194 194" aria-hidden="true">
       <circle cx="97" cy="97" r="92" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
@@ -191,7 +182,7 @@ html,body{height:100%;overflow:hidden;background:#000;color:var(--ink)}
 <script>
 /* ============ CONFIG: edit to match your profile / admin settings ============ */
 const SITE = window.SITE;
-const CFG = { NAME: SITE.NAME, WELCOME: SITE.WELCOME, ROLES: SITE.ROLES, LINES: SITE.LINES, CTA: SITE.CTA, AFFILIATION: SITE.AFFILIATION, SOCIALS: SITE.SOCIALS,
+const CFG = { NAME: SITE.NAME, WELCOME: SITE.WELCOME, ROLES: SITE.ROLES, LINES: SITE.LINES, CTA: SITE.CTA, AFFILIATION: SITE.AFFILIATION,
   INTRO_ENABLED: SITE.FX.introEnabled, INTRO_SPEED: SITE.FX.introSpeed, PARTICLES: SITE.FX.particles, CAMERA: SITE.FX.camera };
 /* ============================================================================ */
 const PORTRAIT = VINAY_ASSETS.portrait;
@@ -218,11 +209,6 @@ const ICON = {
   whatsapp: '<path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8.5c.3-.5.7-.5 1-.2l1 1.4c.2.3.2.6-.1.9l-.6.7c.8 1.5 1.7 2.4 3.2 3.2l.7-.6c.3-.3.6-.3.9-.1l1.4 1c.3.2.3.7 0 1-.5.6-1.2.9-2 .8-3.2-.5-6-3.3-6.5-6.5-.1-.7.2-1.4.8-1.8Z"/>',
   email: '<path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v.5l8 5.500 8-5.500V7zm16 3-8 5.500L4 10v7h16z"/>'
 };
-const hrefOf = (k, v) => { if (!v) return null; if (k === "email") return /^[^\s@]+@[^\s@]+$/.test(v) ? "mailto:" + v : null; try { const u = new URL(v); return /^https?:$/.test(u.protocol) ? u.href : null; } catch { return null; } };
-Object.entries(CFG.SOCIALS).forEach(([k, v]) => { const h = hrefOf(k, v); if (!h) return;
-  const a = document.createElement("a"); a.href = h; a.setAttribute("aria-label", k); if (k !== "email") { a.target = "_blank"; a.rel = "noopener noreferrer"; }
-  a.innerHTML = `<svg viewBox="0 0 24 24">${ICON[k]}</svg>`; $("soc").appendChild(a); });
-if (!$("soc").children.length) $("soc").style.display = "none";
 for (let i = 0; i < 6; i++) $("initB").appendChild(document.createElement("i"));
 document.querySelectorAll("#menu a").forEach(a => a.href = SITE.PAGES[a.dataset.page]);
 
@@ -251,7 +237,7 @@ const pw = $("pw");
 function buildIntro() {
   const letters = $("name").children, segs = $("initB").children;
   gsap.set("#boot p", { opacity: 0 }); gsap.set("#boot", { display: "grid", opacity: 1 }); gsap.set("#bootbar", { width: 0 });
-  gsap.set(["#welcome", "#cse", "#cseBar", "#soc", "#emb", "#init", "#ghost", "#nsweep"], { opacity: 0 });
+  gsap.set(["#welcome", "#cse", "#cseBar", "#emb", "#init", "#ghost", "#nsweep"], { opacity: 0 });
   gsap.set(pw, { opacity: 0, scale: 1.18, filter: "brightness(.15) blur(16px)" });
   gsap.set(letters, { opacity: 0, y: 20, filter: "blur(10px)" });
   gsap.set(["#roles", "#lines div", "#cta div"], { clipPath: "inset(0 100% 0 0)" }); gsap.set("#ctaBar", { scaleX: 0 });
@@ -292,7 +278,6 @@ function buildIntro() {
    .to("#cse", { opacity: 1, duration: .8 }, 7).to("#cseBar", { opacity: 1, duration: .8 }, 7)
    .to("#cta div", { clipPath: "inset(0 0% 0 0)", duration: .8, stagger: .35, ease: "power2.inOut" }, 7.2)
    .to("#ctaBar", { scaleX: 1, duration: .8 }, 8.2)
-   .to("#soc", { opacity: 1, duration: .9 }, 7.6)
    .add(() => { $("initT").textContent = "PORTFOLIO READY"; }, 8.6)
    .fromTo("#menu a", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: .7, stagger: .15, clearProps: "transform" }, 8.4);
   T.timeScale(CFG.INTRO_SPEED);
@@ -340,7 +325,7 @@ let leaving = false;
 const mark = () => { try { sessionStorage.setItem("vinaySeen", "1"); } catch (e) {} };
 function leave(url) {
   if (leaving) return; leaving = true; mark(); if (tl) tl.kill(); gsap.killTweensOf(pw);
-  const L = ["#welcome", "#name", "#nsweep", "#roles", "#lines", "#cse", "#cseBar", "#cta", "#ctaBar", "#soc", "#emb", "#init", "#ghost", "#hud"];
+  const L = ["#welcome", "#name", "#nsweep", "#roles", "#lines", "#cse", "#cseBar", "#cta", "#ctaBar", "#emb", "#init", "#ghost", "#hud"];
   const out = gsap.timeline({ defaults: { ease: "power2.inOut" }, onComplete: () => { location.href = url; } });
   out.to(L, { opacity: 0, duration: .8, stagger: .03 }, 0)
      .to("#menu a", { opacity: 0, x: 40, duration: .6, stagger: .08 }, 0)
