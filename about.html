@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>About | Vinay</title><link rel="stylesheet" href="vinay.css">
+<title>About | Vinay</title><link rel="stylesheet" href="vinay.css"><link rel="stylesheet" href="about.mobile.css">
 <style>
 #panel{left:810px;top:96px;width:790px}
 .glass{padding:26px 32px;display:flex;flex-direction:column;gap:14px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
@@ -34,4 +34,12 @@ S.AFFILIATION.forEach(t => document.getElementById("chips").appendChild(el("span
 S.LINES.forEach(t => document.getElementById("trio").appendChild(el("div", t)));
 document.getElementById("next").href = S.PAGES.projects;
 Vinay.start();
+const panel = document.getElementById("panel"), chips = document.getElementById("chips"), next = document.getElementById("next");
+function placeMobileNext() {
+  next.style.top = Vinay.mobile()
+    ? `${panel.offsetTop + chips.offsetTop + chips.offsetHeight + 18}px`
+    : "";
+}
+placeMobileNext();
+addEventListener("resize", () => requestAnimationFrame(placeMobileNext));
 </script></body></html>
