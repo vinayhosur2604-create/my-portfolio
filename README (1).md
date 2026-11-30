@@ -59,7 +59,9 @@ Double-click `index-hero-scene.html`, or run `python -m http.server` in this fol
 The admin is at `/control-room.html`.
 
 ### 7. Deploy
-Upload the folder to Netlify, Vercel or GitHub Pages. Serve `control-room.html` at `/control-room` (rename it to `control-room/index.html`, or add a rewrite). Nothing on the public pages links to it.
+Import this repository into Vercel and deploy it as a static site with the default settings; `vercel.json` routes the domain root to `index-hero-scene.html`. Nothing on the public pages links to `control-room.html`.
+
+The Supabase `site-preview` Edge Function is hosted separately: deploy it with the Supabase CLI and configure its secrets in Supabase, not in Vercel. The browser only uses the Supabase publishable key in `config.js`.
 
 ## Adding a project
 1. Open `/control-room`, sign in.
