@@ -83,9 +83,6 @@ html,body{height:100%;overflow:hidden;background:#000;color:var(--ink)}
 #go{left:1363px;top:855px;width:274px;height:48px;display:none;place-items:center;border:1px solid var(--g);color:var(--g);font:600 13px var(--fh);letter-spacing:.2em;text-decoration:none;background:rgba(10,25,12,.6);box-shadow:0 0 16px rgba(45,255,74,.4);
   clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));transition:.2s}
 #go:hover,#go:focus-visible{background:var(--g);color:#000;outline:none}
-#ctrl{left:716px;top:16px;display:flex;gap:8px;opacity:.85;z-index:30}
-#ctrl button{background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.22);color:#cfd8cf;font:400 11px var(--fm);letter-spacing:.18em;padding:5px 11px;cursor:pointer}
-#ctrl button:hover,#ctrl button:focus-visible{border-color:var(--g);color:var(--g);outline:none}
 /* boot overlay */
 #boot{inset:0;background:#000;z-index:20;display:grid;place-items:center;font:400 15px/26px var(--fm);letter-spacing:.3em;color:var(--g)}
 #boot div{width:420px}
@@ -119,7 +116,6 @@ html,body{height:100%;overflow:hidden;background:#000;color:var(--ink)}
 .m #soc{left:auto;right:14px;top:300px;z-index:8}
 .m #init{left:auto;right:14px;top:896px;width:230px;z-index:8}.m #go{left:auto;right:14px;top:896px;width:230px;z-index:8}
 .m #initB{left:-60px;width:180px}
-.m #ctrl{left:150px;top:auto;bottom:6px}
 @media(prefers-reduced-motion:reduce){#ringA,#ringB{animation:none}}
 </style>
 </head>
@@ -186,7 +182,6 @@ html,body{height:100%;overflow:hidden;background:#000;color:var(--ink)}
   <nav id="menu" aria-label="Main menu"><a class="pbtn" data-page="about" href="#"><span>ABOUT ME</span></a><a class="pbtn" data-page="projects" href="#"><span>PROJECTS</span></a><a class="pbtn" data-page="contact" href="#"><span>CONTACT</span></a></nav>
 
   <div id="vig"></div>
-  <div id="ctrl"><button id="bPause" type="button">PAUSE</button><button id="bSkip" type="button">SKIP</button><button id="bReplay" type="button">REPLAY</button></div>
   <div id="boot"><div><p>&gt; SYSTEM INIT</p><p>&gt; LOADING PORTRAIT MODULE</p><p>&gt; SYNCING LIGHT RIG</p><div id="bootbar"></div></div></div>
   <div id="scanline"></div>
 </div></div>
@@ -338,17 +333,14 @@ function play(forced) {
   tl = buildIntro();
   let seen = false; try { seen = sessionStorage.getItem("vinaySeen") === "1"; } catch (e) {}
   if (!CFG.INTRO_ENABLED || reduce || (seen && !forced)) tl.progress(1);
-  tl.eventCallback("onComplete", () => { $("bPause").textContent = "PAUSE"; mark(); });
+  tl.eventCallback("onComplete", mark);
   startIdle();
 }
-$("bPause").onclick = () => { if (!tl) return; if (tl.paused()) { tl.resume(); $("bPause").textContent = "PAUSE"; } else { tl.pause(); $("bPause").textContent = "RESUME"; } };
-$("bSkip").onclick = () => { if (tl) { mark(); tl.paused(false); tl.progress(1); $("bPause").textContent = "PAUSE"; } };
-$("bReplay").onclick = () => { $("bPause").textContent = "PAUSE"; play(true); };
 let leaving = false;
 const mark = () => { try { sessionStorage.setItem("vinaySeen", "1"); } catch (e) {} };
 function leave(url) {
   if (leaving) return; leaving = true; mark(); if (tl) tl.kill(); gsap.killTweensOf(pw);
-  const L = ["#welcome", "#name", "#nsweep", "#roles", "#lines", "#cse", "#cseBar", "#cta", "#ctaBar", "#soc", "#emb", "#init", "#ghost", "#hud", "#ctrl"];
+  const L = ["#welcome", "#name", "#nsweep", "#roles", "#lines", "#cse", "#cseBar", "#cta", "#ctaBar", "#soc", "#emb", "#init", "#ghost", "#hud"];
   const out = gsap.timeline({ defaults: { ease: "power2.inOut" }, onComplete: () => { location.href = url; } });
   out.to(L, { opacity: 0, duration: .8, stagger: .03 }, 0)
      .to("#menu a", { opacity: 0, x: 40, duration: .6, stagger: .08 }, 0)
